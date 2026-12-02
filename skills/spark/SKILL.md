@@ -1,8 +1,8 @@
 ---
 name: spark
 metadata:
-  version: "0.1.2"
-description: "Use when the user wants to brainstorm an idea or design a feature/spec. Explores intent and requirements through dialogue, then writes a spec document to docs/spark/ and STOPS. Does not auto-chain to implementation planning or any other skill."
+  version: "0.1.4"
+description: "Use when the user wants to brainstorm an idea or design a feature/spec. Explores intent and requirements through dialogue, then writes a technical design plus harness-ready spec document to docs/spark/ and STOPS. Does not auto-chain to implementation planning or any other skill."
 ---
 
 # Brainstorming Ideas Into Designs
@@ -29,9 +29,9 @@ You MUST create a task for each of these items and complete them in order:
 2. **Offer visual companion** (if topic will involve visual questions) — request companion consent separately from design approval. See the Visual Companion section below.
 3. **Resolve missing decisions** — reuse context first; ask one material question at a time only when needed
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
-5. **Present design** — in sections scaled to their complexity, get user approval after each section
+5. **Present design** — present the technical design plus harness contract in sections scaled to their complexity, get user approval after each section
 6. **Write design doc** — save to `docs/spark/YYYY-MM-DD-<topic>-design.md`; commit only if already authorized
-7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
+7. **Spec self-review** — quick inline check for harness usefulness, placeholders, contradictions, ambiguity, and scope (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
 9. **Deliver spec to user and STOP** — report the spec file path; do not auto-chain to implementation planning or product implementation
 
@@ -79,7 +79,7 @@ digraph brainstorming {
 - For appropriately-scoped projects, ask questions one at a time to refine the idea
 - Prefer multiple choice questions when possible, but open-ended is fine too
 - Only one question per message - if a topic needs more exploration, break it into multiple questions
-- Focus on understanding: purpose, constraints, success criteria
+- Focus on understanding: purpose, constraints, success criteria, non-goals, forbidden changes, required reuse, and verification signals
 
 **Exploring approaches:**
 
@@ -92,7 +92,7 @@ digraph brainstorming {
 - Once you believe you understand what you're building, present the design
 - Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
 - Ask after each section whether it looks right so far
-- Cover: architecture, components, data flow, error handling, testing
+- Cover both the technical design and the harness contract: intent, scope boundaries, architecture, components, data flow, error handling, invariants, acceptance predicates, assumptions, and task topology
 - Be ready to go back and clarify if something doesn't make sense
 
 **Design for isolation and clarity:**
@@ -116,13 +116,73 @@ digraph brainstorming {
   - (User preferences for spec location override this default)
 - Commit the design document only when the user has authorized that commit. Otherwise deliver the file without requiring a commit to finish. Do not infer push or history-rewrite permission from a design request.
 
+**Spec Output Contract:**
+The written document is a technical design plus harness-ready spec. It should be only as thick as the task needs, but it MUST feed these consumers:
+
+- Execution agent: explicit in-scope work, out-of-scope work, forbidden modules/dependencies, and required existing facilities to reuse
+- Verification loop: machine-checkable acceptance predicates with concrete verification methods
+- Quality reviewer: invariants and responsibility boundaries that separate "done" from "maintainable"
+- Future maintainers: intent, reasons for key constraints, assumptions, and open questions
+- Spec writer: precise predicates that force vague goals into testable meaning
+
+Use this structure unless the user asks for a different format:
+
+```markdown
+# <Spec Title>
+
+## Intent and Rationale [INTENT]
+- What problem this solves and why now.
+- Reasons for key constraints, especially legal, performance, compatibility, or migration constraints.
+
+## Scope Boundaries [MUST]
+- In scope:
+- Out of scope:
+- Forbidden changes: modules, dependencies, data contracts, or behaviors that must not be touched.
+- Required reuse: existing facilities, APIs, helpers, patterns, or docs the implementation must use.
+
+## Technical Design [INTENT + MUST]
+- Recommended approach and why.
+- Architecture, components, interfaces, data flow, error handling, and migration/compatibility notes.
+- Mark hard requirements as MUST. Keep directional guidance as INTENT.
+
+## Invariants and Responsibilities [MUST]
+- System invariants that must stay true at all times.
+- Module responsibility boundaries. If a module starts knowing or doing something outside its role, call that out as a violation.
+
+## Acceptance Predicates [MUST]
+| # | Predicate | Verification method | Adversarial guard |
+|---|---|---|---|
+| 1 | Concrete, pass/fail behavior. | Exact test, command, lint/type check, script, or manual review label. | How to prevent shallow compliance or weakened validation. |
+
+## Assumptions and Open Questions [ASSUME]
+- Assumptions this spec depends on. State what breaks if an assumption is false.
+- Open questions that remain unresolved. Do not pretend they are settled.
+
+## Task Topology [META]
+- Task class: A-class or B-class.
+- A-class definition: done is mostly machine-checkable; the spec can be thicker and may feed an automated execution/verification loop.
+- B-class definition: requirements, architecture, or solution shape are still emergent; keep the spec thinner, mark expected evolution, and require human review before any automated execution loop.
+- Classification rationale: why this task is A-class or B-class.
+- Loop policy: what kind of follow-up execution or review this spec may safely feed.
+```
+
+Hard and soft content must not be mixed:
+
+- `MUST` means violation is failure and needs acceptance coverage.
+- `INTENT` guides direction but is not itself an acceptance predicate.
+- `ASSUME` may be wrong and must not be treated as fact.
+
 **Spec Self-Review:**
 After writing the spec document, look at it with fresh eyes:
 
-1. **Placeholder scan:** Any "TBD", "TODO", incomplete sections, or vague requirements? Fix them.
-2. **Internal consistency:** Do any sections contradict each other? Does the architecture match the feature descriptions?
-3. **Scope check:** Is this focused enough for a single implementation plan, or does it need decomposition?
-4. **Ambiguity check:** Could any requirement be interpreted two different ways? If so, pick one and make it explicit.
+1. **Harness usefulness:** Count machine-checkable predicates, explicit non-goals/forbidden changes, and honest assumptions/open questions. If any count is zero, either add the missing content or explain why the task truly does not need it.
+2. **Verification teeth:** Each MUST acceptance predicate has a sensor: exact test, command, lint/type check, script, or explicit manual-review label. Do not leave "works well" or "is robust" as an unchecked predicate.
+3. **Adversarial check:** Predicates should not be satisfiable by shallow compliance such as empty tests, weakened validation, bypassed checks, or unrelated scope expansion.
+4. **Hard/soft separation:** MUST, INTENT, and ASSUME content are clearly separated. Intentional guidance is not written as a fake contract, and contracts are not hidden in prose.
+5. **Placeholder scan:** Any "TBD", "TODO", incomplete sections, or vague requirements? Fix them.
+6. **Internal consistency:** Do any sections contradict each other? Does the architecture match the feature descriptions?
+7. **Scope check:** Is this focused enough for a single implementation plan, or does it need decomposition? The Task Topology section must explicitly choose `A-class` or `B-class`, include the definition, and explain the classification rationale. If it is B-class exploratory work, keep the spec thin and mark expected evolution.
+8. **Ambiguity check:** Could any requirement be interpreted two different ways? If so, pick one and make it explicit or list it as an open question.
 
 Fix any issues inline. No need to re-review — just fix and move on.
 

@@ -1,6 +1,6 @@
 # spark
 
-Standalone brainstorming skill. Asks one question at a time to refine an idea, presents 2–3 approaches with tradeoffs, writes a spec to `docs/spark/YYYY-MM-DD-<topic>-design.md`, then stops.
+Standalone brainstorming skill. Asks one question at a time to refine an idea, presents 2–3 approaches with tradeoffs, writes a technical design plus harness-ready spec to `docs/spark/YYYY-MM-DD-<topic>-design.md`, then stops.
 
 See [SKILL.md](./SKILL.md) for the full skill content (this is what Claude reads when the skill triggers).
 
@@ -18,8 +18,8 @@ Functional intent: original `brainstorming` ends by handing off to `writing-plan
 - name: brainstorming
 - description: "You MUST use this before any creative work - creating features, building components, adding functionality, or modifying behavior. Explores user intent, requirements and design before implementation."
 + name: spark
-+ version: 0.1.2
-+ description: "Use when the user wants to brainstorm an idea or design a feature/spec. Explores intent and requirements through dialogue, then writes a spec document to docs/spark/ and STOPS. Does not auto-chain to implementation planning or any other skill."
++ version: 0.1.4
++ description: "Use when the user wants to brainstorm an idea or design a feature/spec. Explores intent and requirements through dialogue, then writes a technical design plus harness-ready spec document to docs/spark/ and STOPS. Does not auto-chain to implementation planning or any other skill."
 ```
 
 The description was rewritten to make the "stops after spec" behavior explicit — Claude reads this to decide whether to invoke the skill, so the new wording prevents misuse expecting implementation follow-through. A `version` field was added (optional per the [agent skills spec](https://agentskills.io/specification)) for future bumps.
@@ -83,7 +83,7 @@ All three references changed:
 ```diff
 # in frontmatter description:
 - writes a spec document to docs/superpowers/specs/ and STOPS
-+ writes a spec document to docs/spark/ and STOPS
++ writes a technical design plus harness-ready spec document to docs/spark/ and STOPS
 
 # in checklist step 6 and Documentation section:
 - docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md
