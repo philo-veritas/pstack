@@ -11,9 +11,7 @@ Help turn ideas into fully formed designs and specs through natural collaborativ
 
 Start by understanding the current project context, then ask questions one at a time to refine the idea. Once you understand what you're building, present the design and get user approval.
 
-<HARD-GATE>
-Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies within this skill's design scope regardless of perceived simplicity. Design documents and explicitly approved companion mockups are design artifacts, not permission to implement the product.
-</HARD-GATE>
+Present a design and get the user's approval before invoking an implementation skill, writing code, scaffolding a project, or taking any other implementation action. Design documents and explicitly approved companion mockups are design artifacts, not permission to implement the product.
 
 ## Scope and Existing Decisions
 
@@ -23,7 +21,7 @@ Reuse answers and approvals already present in the conversation. Explore the cod
 
 ## Checklist
 
-You MUST create a task for each of these items and complete them in order:
+Create a task for each of these items and complete them in order:
 
 1. **Explore project context** — check files, docs, recent commits
 2. **Offer visual companion** (if topic will involve visual questions) — request companion consent separately from design approval. See the Visual Companion section below.
@@ -67,7 +65,7 @@ digraph brainstorming {
 }
 ```
 
-**The terminal state is delivering the spec to the user. STOP.** Do NOT auto-chain to implementation planning or product implementation. Supporting skills for completing the authorized design deliverable are allowed. Report the spec path and end your turn — the user will decide what to do with the spec.
+The terminal state is delivering the spec: report its path and end your turn. Don't auto-chain to implementation planning or product implementation; supporting skills for completing the authorized design deliverable are allowed. The user decides what to do with the spec.
 
 ## The Process
 
@@ -90,7 +88,7 @@ digraph brainstorming {
 **Presenting the design:**
 
 - Once you believe you understand what you're building, present the design
-- Scale each section to its complexity: a few sentences if straightforward, up to 200-300 words if nuanced
+- Scale each section to its complexity: a few sentences if straightforward, more where the design is nuanced
 - Ask after each section whether it looks right so far
 - Cover both the technical design and the harness contract: intent, scope boundaries, architecture, components, data flow, error handling, invariants, acceptance predicates, assumptions, and task topology
 - Be ready to go back and clarify if something doesn't make sense
@@ -192,13 +190,6 @@ After the spec review loop passes, ask the user to review the written spec befor
 > "Spec written to `<path>` and self-reviewed. Please review the document; any requested changes will be incorporated before this design task is marked approved."
 
 Deliver the concrete file path with this review request; report its actual commit status separately. The written-spec approval gate remains in place. If the user requests changes, make them and self-review again. After approval, close the design task; do not start implementation planning unless the user gives a new instruction. An already explicit approval of this exact written version satisfies the gate.
-
-**Done — STOP here:**
-
-- Report the spec file path to the user and end your turn.
-- Do NOT auto-chain to another task; supporting skills remain limited to authorized design work.
-- Do NOT start implementation planning or write any code.
-- The user will decide what to do with the spec on their own.
 
 ## Key Principles
 

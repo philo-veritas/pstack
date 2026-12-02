@@ -11,14 +11,9 @@ allowed-tools:
   - Glob
 ---
 
-# commit-tag
+# git-commit-tag
 
 分析改动，生成带有 AI/Human 标记的合适的 git commit message。
-
-## 触发条件
-
-当用户说以下内容时触发：
-- `/commit-tag`、"提交代码"、"commit"、"帮我提交"
 
 ## Commit 流程
 
@@ -109,4 +104,4 @@ EOF
 
 - commit message 必须使用中文
 - 如果用户明确指定了 commit message 内容，尊重用户的内容，仅追加 trailer
-- AI trailer 使用 `Co-Authored-By: AI-Agent <ai@noreply>`，与 Claude 默认的 `Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>` 格式均可被统计工具识别
+- AI trailer 使用 `Co-Authored-By: AI-Agent <ai@noreply>`，与 Claude 默认的 `Co-Authored-By: Claude <模型名> <noreply@anthropic.com>` 格式均可被统计工具识别

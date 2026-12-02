@@ -115,7 +115,7 @@ Internal-only identifiers (`BRAINSTORM_*` env vars, the `/tmp/brainstorm` defaul
 
 ### Preserved as-is
 
-- 9-step checklist structure, the `<HARD-GATE>` block, the "This Is Too Simple To Need A Design" anti-pattern
+- 9-step checklist structure
 - Graphviz process flow (only the terminal node was retargeted)
 - Visual companion feature — browser-based mockup viewer in `scripts/` and `visual-companion.md`
 - Spec self-review loop (placeholder scan, internal consistency, scope, ambiguity) — done inline, not via subagent
