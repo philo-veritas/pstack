@@ -28,7 +28,7 @@ git diff
 git log --oneline -5
 ```
 
-对 `git status` 中出现的未跟踪文件（Untracked files），读取其内容以便后续分析（大文件只读前 50 行）。
+对 `git status` 中出现的未跟踪文件（Untracked files），读取其内容以便后续分析（大文件只读前 50 行）。文件名命中 Step 3 敏感文件规则的不读取内容，只记录文件名。
 
 **Step 2：确定暂存范围**
 
@@ -102,6 +102,5 @@ EOF
 
 ## 重要规则
 
-- commit message 必须使用中文
 - 如果用户明确指定了 commit message 内容，尊重用户的内容，仅追加 trailer
 - AI trailer 使用 `Co-Authored-By: AI-Agent <ai@noreply>`，与 Claude 默认的 `Co-Authored-By: Claude <模型名> <noreply@anthropic.com>` 格式均可被统计工具识别

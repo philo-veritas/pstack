@@ -113,13 +113,16 @@ Internal-only identifiers (`BRAINSTORM_*` env vars, the `/tmp/brainstorm` defaul
 
 `spec-document-reviewer-prompt.md` was carried over from the original but nothing referenced it: spark's checklist step 7 does an **inline** self-review, not a subagent dispatch. The file was dead weight (and still pointed at the old `docs/superpowers/specs/` path), so it was deleted.
 
+#### 12. Duplicated guidance removed
+
+The graphviz process flow (points 3 and 4 describe its earlier edits) repeated the checklist, and the "Key Principles" section repeated the process sections, so both were removed. Proposing 2–3 approaches now applies only when more than one is viable. The approval gates are unchanged.
+
 ### Preserved as-is
 
 - 9-step checklist structure
-- Graphviz process flow (only the terminal node was retargeted)
 - Visual companion feature — browser-based mockup viewer in `scripts/` and `visual-companion.md`
 - Spec self-review loop (placeholder scan, internal consistency, scope, ambiguity) — done inline, not via subagent
-- All key principles: one question at a time, multiple choice preferred, YAGNI, explore alternatives, incremental validation, be flexible
+- The key principles (one question at a time, multiple choice preferred, YAGNI, explore alternatives, incremental validation, be flexible), now stated only in the process sections
 
 ## License
 
